@@ -56,10 +56,10 @@ load_dotenv()
 logging.basicConfig(level=os.getenv('LOG_LEVEL', 'INFO'))
 log = logging.getLogger('order-chat')
 
-S3_URL = os.getenv('ORDERS_PARQUET_URI', 's3://warehouse/raw/stud12/**/*.parquet')
+S3_URL = os.getenv('ORDERS_PARQUET_URI', 's3://warehouse/raw/stud01/*.parquet')
 S3_ENDPOINT = os.getenv('S3_ENDPOINT', 'http://aistor-server.aistor-server.svc.cluster.local:9000')
 MCP_URL = os.getenv('CUSTOMER_MCP_URL', 'http://customer-mcp:8000/mcp')
-MODEL = os.getenv('CHAT_MODEL', 'gemma3:12b')
+MODEL = os.getenv('CHAT_MODEL', 'gemma4:26b')
 OLLAMA = os.getenv('OLLAMA_BASE_URL', 'http://ollama.default.svc.cluster.local:11434')  # For local testing; in-cluster use ollama.default.svc.cluster.locall
 MAX_ROWS = min(int(os.getenv('MAX_ROWS', '100')), 500)
 TZ = ZoneInfo('Asia/Seoul')
